@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imagify Plans</title>
+
+  <!-- Razorpay Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #fffdfc;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: #000;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .credits {
+      background-color: #e4efff;
+      padding: 6px 14px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .credits-icon {
+      background: #007bff;
+      color: #fff;
+      font-size: 12px;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-weight: bold;
+    }
+
+    .profile {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .plans-button {
+      background: transparent;
+      border: 2px solid black;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 30px 0 20px;
+    }
+
+    .plans {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .plan-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 25px 20px;
+      width: 220px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .plan-logo {
+      font-size: 40px;
+      margin-bottom: 10px;
+      color: #007bff;
+    }
+
+    .plan-name {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .plan-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .plan-price {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .purchase-btn {
+      background: #1f1f1f;
+      color: white;
+      border: none;
+      padding: 10px 0;
+      border-radius: 8px;
+      width: 100%;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .purchase-btn:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <div class="header">
+    <div class="logo">
+      <img src="https://img.icons8.com/fluency/48/image.png" alt="logo" />
+      imagify
+    </div>
+    <div class="right-section">
+      <div class="credits">
+        <span class="credits-icon">★</span> Credits
+      </div>
+      <div>Hi, hey</div>
+      <div class="profile">👤</div>
+    </div>
+  </div>
+
+  <!-- Plan Section -->
+  <button class="plans-button">Our Plans</button>
+
+  <h2>Choose the plan</h2>
+
+  <div class="plans">
+    <!-- Basic Plan -->
+    <div class="plan-card">
+      <div class="plan-logo">🔵</div>
+      <div class="plan-name">Basic</div>
+      <div class="plan-desc">Best for personal use.</div>
+      <div class="plan-price">Rs.10<span style="font-size: 14px; font-weight: 400;">/100 credits</span></div>
+      <button class="purchase-btn" data-amount="1000">Purchase</button>
+    </div>
+
+    <!-- Advanced Plan -->
+    <div class="plan-card">
+      <div class="plan-logo">🔵</div>
+      <div class="plan-name">Advanced</div>
+      <div class="plan-desc">Best for business use.</div>
+      <div class="plan-price">Rs.50<span style="font-size: 14px; font-weight: 400;">/500 credits</span></div>
+      <button class="purchase-btn" data-amount="5000">Purchase</button>
+    </div>
+
+    <!-- Business Plan -->
+    <div class="plan-card">
+      <div class="plan-logo">🔵</div>
+      <div class="plan-name">Business</div>
+      <div class="plan-desc">Best for enterprise use.</div>
+      <div class="plan-price">Rs.250<span style="font-size: 14px; font-weight: 400;">/5000 credits</span></div>
+      <button class="purchase-btn" data-amount="25000">Purchase</button>
+    </div>
+  </div>
+
+  <!-- Razorpay Logic -->
+  <script>
+    const buttons = document.querySelectorAll('.purchase-btn');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', function () {
+        const amount = this.getAttribute('data-amount');
+
+        const options = {
+          key: 'rzp_test_In2diudOQ2k30i', // Replace with your actual Razorpay Key ID
+          amount: amount,
+          currency: 'INR',
+          name: 'Imagify',
+          description: 'Credit Purchase',
+          image: 'https://img.icons8.com/fluency/48/image.png',
+          handler: function (response) {
+            alert('Payment Successful!\nPayment ID: ' + response.razorpay_payment_id);
+          },
+          
+          theme: {
+            color: '#007bff'
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+      });
+    });
+  </script>
+</body>
+</html>
